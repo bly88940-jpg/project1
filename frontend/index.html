@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>متجر الحسابات — متجر إلكتروني بسيط</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="logo-emoji">🛒</span>
+        <h1>متجر الحسابات</h1>
+      </div>
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <ul>
+          <li><a href="#home" class="nav-link">الرئيسية</a></li>
+          <li><a href="#products" class="nav-link">المنتجات</a></li>
+          <li><a href="#about" class="nav-link">عن المتجر</a></li>
+          <li><a href="#contact" class="nav-link">تواصل</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="cartBtn" aria-haspopup="dialog" aria-controls="cartDialog" title="عرض السلة">السلة (<span id="cartCount">0</span>)</button>
+        <button id="loginBtn" title="تسجيل الدخول">دخول</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h2>أهلاً بك في Blox Hub</h2>
+          <p>نبيع حسابات جاهزة مع طرق دفع تجريبية .</p>
+          <div class="hero-actions">
+            <a class="btn" href="#products">تسوق الآن</a>
+            <a class="btn ghost" id="openAdminBtn">وضع المسؤول</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="card sample-art">حسابات آمنة وموثوقة</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="products-section container" aria-labelledby="productsHeading">
+      <div class="products-toolbar">
+        <h3 id="productsHeading">المنتجات المتاحة</h3>
+        <div class="filters">
+          <input id="searchInput" placeholder="ابحث عن منتج..." aria-label="بحث المنتجات" />
+          <select id="categoryFilter" aria-label="تصفية حسب الفئة">
+            <option value="">كل الفئات</option>
+            <option value="stream">ميديا</option>
+            <option value="games">ألعاب</option>
+            <option value="music">موسيقى</option>
+          </select>
+          <select id="sortSelect" aria-label="فرز">
+            <option value="default">الترتيب الافتراضي</option>
+            <option value="price-asc">السعر: من الأقل للأعلى</option>
+            <option value="price-desc">السعر: من الأعلى للأقل</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="productList" class="product-grid" role="list">
+        <!-- المنتجات تُعرض هنا بواسطة JavaScript -->
+      </div>
+
+      <div id="loadMoreWrap" class="load-more-wrap">
+        <button id="loadMoreBtn" class="btn ghost">تحميل المزيد</button>
+      </div>
+    </section>
+
+    <section id="about" class="about container">
+      <h3>عن المتجر</h3>
+      <p>متجرنا متخصص في بيع الحسابات الجاهزة بأمان وسرعة. نوفر حسابات متنوعة تلبي احتياجات اللاعبين والمستخدمين الباحثين عن الأفضل، مع ضمان موثوقية الحسابات وسهولة التعامل معها.</p>
+      <ul>
+        <li>الأمان والموثوقية: كل الحسابات المباعة مضمونة وموثوقة لتجنب أي مشاكل أو حظر.</li>
+        <li>التنوع وسهولة الوصول: توفر مجموعة واسعة من الحسابات الجاهزة لتناسب مختلف الاحتياجات مع تجربة شراء سهلة وسريعة.</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="contact container">
+      <h3>تواصل معنا</h3>
+      <form id="contactForm" aria-label="نموذج تواصل">
+        <div class="form-row">
+          <label for="cname">الاسم</label>
+          <input id="cname" name="name" required />
+        </div>
+        <div class="form-row">
+          <label for="cemail">البريد الإلكتروني</label>
+          <input id="cemail" name="email" type="email" required />
+        </div>
+        <div class="form-row">
+          <label for="cmsg">الرسالة</label>
+          <textarea id="cmsg" name="message" rows="4"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn">إرسال الرسالة</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> حـقوق المـتـجـر تعود الى عبدالله علي</p>
+      <div class="footer-links">
+        <a href="#" id="termsLink">الشروط</a>
+        <a href="#" id="privacyLink">الخصوصية</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dialogs / Modals -->
+  <div id="cartDialog" class="dialog" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="dialog-panel">
+      <header class="dialog-header">
+        <h4>سلة المشتريات</h4>
+        <button class="close" data-close="cartDialog" aria-label="إغلاق">✕</button>
+      </header>
+      <div class="dialog-body" id="cartItemsWrap">
+        <!-- سلة المنتجات تظهر هنا -->
+      </div>
+      <footer class="dialog-footer">
+        <div class="total">الإجمالي: $<span id="cartTotal">0.00</span></div>
+        <div class="dialog-actions">
+          <button id="checkoutBtn" class="btn">الدفع</button>
+          <button class="btn ghost" data-close="cartDialog">إغلاق</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-hidden="true"></div>
+
+
+  <!-- نافذة تسجيل الدخول -->
+<div id="loginDialog" class="dialog" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="dialog-panel">
+    <header class="dialog-header">
+      <h4>تسجيل الدخول</h4>
+      <button class="close" onclick="document.getElementById('loginDialog').setAttribute('aria-hidden','true')">✕</button>
+    </header>
+    <div class="dialog-body">
+      <form id="loginForm">
+        <div>
+          <label>اسم المستخدم</label>
+          <input type="text" id="username" required />
+        </div>
+        <div>
+          <label>كلمة المرور</label>
+          <input type="password" id="password" required />
+        </div>
+        <div style="margin-top:10px;">
+          <button type="submit" class="btn">دخول</button>
+        </div>
+      </form>
+      <p style="margin-top:10px;">
+        لا تمتلك حساب؟ 
+        <button id="openRegisterDialog" class="btn ghost small">إنشاء حساب</button>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة إنشاء حساب -->
+<div id="registerDialog" class="dialog" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="dialog-panel">
+    <header class="dialog-header">
+      <h4>إنشاء حساب جديد</h4>
+      <button class="close" onclick="document.getElementById('registerDialog').setAttribute('aria-hidden','true')">✕</button>
+    </header>
+    <div class="dialog-body">
+      <form id="registerForm">
+        <div>
+          <label>اسم المستخدم</label>
+          <input type="text" id="regUsername" required />
+        </div>
+        <div>
+          <label>كلمة المرور</label>
+          <input type="password" id="regPassword" required />
+        </div>
+        <div>
+          <label>تأكيد كلمة المرور</label>
+          <input type="password" id="regConfirmPassword" required />
+        </div>
+        <div style="margin-top:10px;">
+          <button type="submit" class="btn">إنشاء الحساب</button>
+          <button type="button" id="backToLoginBtn" class="btn ghost">العودة لتسجيل الدخول</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+ 
+
+<script src="index.js"></script>
+</body>
+</html>
